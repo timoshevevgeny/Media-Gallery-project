@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ document.title }}</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <p><strong>Описание:</strong> {{ document.description or "Нет описания" }}</p>
+
+        {% if document.review %}
+            <p><strong>Рецензия (авторская заметка):</strong> {{ document.review }}</p>
+        {% endif %}
+
+        <p><strong>Размер файла:</strong> {{ document.file_size|filesizeformat }}</p>
+        <p><strong>Дата добавления:</strong> {{ document.created_at }}</p>
+
+        <a href="/{{ document.file_path }}" target="_blank" class="btn btn-primary">Скачать документ</a>
+        <a href="/documents" class="btn btn-secondary">Назад</a>
+    </div>
+</div>
+
+<hr>
+
+<h3 class="mt-4">Рецензии</h3>
+{% if reviews %}
+    {% for review in reviews %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Оценка:</strong> {{ review.rating }}/10</p>
+            {% if review.comment %}
+                <p><strong>Комментарий:</strong> {{ review.comment }}</p>
+            {% endif %}
+            <small class="text-muted">Создано: {{ review.created_at }}</small>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>Пока нет рецензий.</p>
+{% endif %}
+
+<a href="/api/reviews/create" class="btn btn-success">Добавить рецензию</a>
+{% endblock %}

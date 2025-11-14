@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ photo.title }}</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <img src="/{{ photo.file_path }}" alt="{{ photo.title }}" class="img-fluid rounded">
+    </div>
+
+    <div class="col-md-6">
+        <p><strong>Описание:</strong> {{ photo.description or "Нет описания" }}</p>
+        <p><strong>Размер:</strong> {{ photo.file_size|filesizeformat }}</p>
+        <p><strong>Тип файла:</strong> {{ photo.file_type }}</p>
+        <p><strong>Разрешение:</strong> {{ photo.width }} x {{ photo.height }}</p>
+        <p><strong>Дата добавления:</strong> {{ photo.created_at }}</p>
+
+        <a href="/photos" class="btn btn-secondary">Назад</a>
+    </div>
+</div>
+
+<hr>
+
+<h3 class="mt-4">Рецензии</h3>
+{% if reviews %}
+    {% for review in reviews %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p><strong>Оценка:</strong> {{ review.rating }}/10</p>
+            {% if review.comment %}
+                <p><strong>Комментарий:</strong> {{ review.comment }}</p>
+            {% endif %}
+            <small class="text-muted">Создано: {{ review.created_at }}</small>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>Пока нет рецензий.</p>
+{% endif %}
+
+<a href="/reviews/create?media_type=photo&media_id={{ photo.id }}" class="btn btn-success">Добавить рецензию</a>
+
+{% endblock %}

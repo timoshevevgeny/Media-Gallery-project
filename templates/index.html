@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Добро пожаловать в Медиагалерею</h1>
+        <p>Управляйте вашими медиафайлами и документами</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Фотографии</h5>
+                        <p class="card-text">Просмотр и управление фотографиями</p>
+                        <a href="/photos" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Документы</h5>
+                        <p class="card-text">Просмотр и управление документами</p>
+                        <a href="/documents" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Рецензии</h5>
+                        <p class="card-text">Просмотр и управление рецензиями</p>
+                        <a href="/reviews" class="btn btn-primary">Перейти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

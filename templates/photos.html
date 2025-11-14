@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Фотографии</h1>
+
+<div class="mb-3">
+    <a href="/api/photos/upload" class="btn btn-success">Добавить фотографию</a>
+</div>
+
+{% if photos %}
+<div class="row">
+    {% for photo in photos %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <img src="/{{ photo.file_path }}" class="card-img-top" alt="{{ photo.title }}">
+                <div class="card-body">
+                    <h5>{{ photo.title }}</h5>
+                    <a href="/photos/{{ photo.id }}" class="btn btn-primary">Подробнее</a>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<p>Фотографий пока нет.</p>
+{% endif %}
+{% endblock %}

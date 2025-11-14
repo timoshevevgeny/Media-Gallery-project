@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Документы</h1>
+
+<div class="mb-3">
+    <a href="/api/documents/upload" class="btn btn-success">Добавить документ</a>
+</div>
+
+{% if documents %}
+    {% for document in documents %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>{{ document.title }}</h5>
+            <p>{{ document.description or "Нет описания" }}</p>
+            <a href="/documents/{{ document.id }}" class="btn btn-primary">Подробнее</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<p>Документов пока нет.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Добавить рецензию</h1>
+
+<form action="/api/reviews/" method="post" class="mt-3">
+    <div class="mb-3">
+        <label for="media_type" class="form-label">Тип медиа</label>
+        <select class="form-select" id="media_type" name="media_type" required>
+            <option value="photo">Фото</option>
+            <option value="document">Документ</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="media_id" class="form-label">ID медиа</label>
+        <input type="number" class="form-control" id="media_id" name="media_id" min="1" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="rating" class="form-label">Оценка (1–10)</label>
+        <input type="number" class="form-control" id="rating" name="rating" min="1" max="10" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="comment" class="form-label">Комментарий</label>
+        <textarea class="form-control" id="comment" name="comment" rows="3"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Добавить</button>
+    <a href="/reviews" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
